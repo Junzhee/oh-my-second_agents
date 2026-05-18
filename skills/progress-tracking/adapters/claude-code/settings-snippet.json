@@ -1,0 +1,16 @@
+{
+  "_comment": "Merge this into ~/.claude/settings.json (or a project .claude/settings.json). Replace ABSOLUTE_PATH with the real path to bin/progress. Easier: run `bin/progress install-claude-hook` which merges it for you.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write|Bash|WebFetch|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "ABSOLUTE_PATH/bin/progress ingest-hook --agent claude-code"
+          }
+        ]
+      }
+    ]
+  }
+}

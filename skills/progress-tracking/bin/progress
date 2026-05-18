@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""progress-kit CLI entrypoint. Run from anywhere; no install required."""
+import os
+import sys
+
+_root = os.path.dirname(os.path.dirname(os.path.abspath(os.path.realpath(__file__))))
+if _root not in sys.path:
+    sys.path.insert(0, _root)
+
+from progress_kit.cli import main
+
+if __name__ == "__main__":
+    main()
